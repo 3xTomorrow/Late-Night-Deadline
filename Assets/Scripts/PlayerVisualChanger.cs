@@ -20,12 +20,14 @@ public class PlayerVisualChanger : MonoBehaviour
     [SerializeField] private Sprite leftSprite;
     [SerializeField] private Sprite rightSprite;
     
+    private Animator _animator;
     private SpriteRenderer _spriteRenderer;
     private Direction _currentDirection;
 
     private void Awake()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
     }
 
     private void Start()
@@ -37,13 +39,27 @@ public class PlayerVisualChanger : MonoBehaviour
     {
         transform.rotation = Quaternion.Euler(0f, 0f, 0f);
         
+        //bug here fix: isMoving state in animator turns on somehow and
+        //then doesn't come back. Sloppy writing bc tired bc I took antihistamine,
+        //sorry future me.
+        if (InputManager.IsMoving)
+        {
+            _animator.SetBool("isMoving", true);
+        }
+        else
+        {
+            _animator.SetBool("isMoving", false);
+        }
+        
         float currPlayerRotation = playerT.rotation.eulerAngles.z;
         switch (_currentDirection)
         {
             case Direction.North:
                 // print("facing north | rotation: " + currPlayerRotation);
-                if (currPlayerRotation is (> 50 and <= 0) or (<= 360 and > 310) )
+                if (currPlayerRotation is (> 50 and <= 0) or (<= 360 and > 310))
+                {
                     _spriteRenderer.sprite = upSprite;
+                }
                 else 
                     CheckDirection(currPlayerRotation);
                 break;
