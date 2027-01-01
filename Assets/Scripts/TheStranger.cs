@@ -31,6 +31,9 @@ public class TheStranger : MonoBehaviour
     [SerializeField] private AudioClip glassTap;
     [SerializeField] private AudioClip doorCreak;
     [SerializeField] private AudioClip closetShuffle;
+
+    [Header("Jumpscares")] 
+    [SerializeField] private GameObject jumpscare1;
     
     private bool _readyForStateChange = true;
     private bool _beingShined;
@@ -53,10 +56,10 @@ public class TheStranger : MonoBehaviour
     private void Update()
     {
         //Debug purposes
-        // if (Keyboard.current.lKey.wasPressedThisFrame)
-        // {
-        //     ChangeState(false);
-        // }
+         if (Keyboard.current.lKey.wasPressedThisFrame)
+         {
+             ChangeState(false);
+         }
         
         //Handles how The Stranger changes states based on time
         if (_readyForStateChange)
@@ -141,7 +144,7 @@ public class TheStranger : MonoBehaviour
             if (_currentState > StrangerStates.ClosetPeek)
             {
                 _currentState = StrangerStates.ClosetPeek;
-                print("Jumpscare");
+                jumpscare1.SetActive(true);
             }
         }
     }

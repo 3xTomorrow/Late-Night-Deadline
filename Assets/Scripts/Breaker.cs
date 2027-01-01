@@ -20,6 +20,7 @@ public class Breaker : MonoBehaviour, IInteractable
     [Header("Sound")] 
     [SerializeField] private AudioClip shutoffSound;
     [SerializeField] private AudioClip turnOnSound;
+    [SerializeField] private AudioClip fuseBreaking;
     private AudioSource _audioSource;
     
     private List<Light2D> _allLights;
@@ -55,18 +56,18 @@ public class Breaker : MonoBehaviour, IInteractable
         StartCoroutine(Timer());
     }
 
-    // private void Update()
-    // {
-    //     if (Keyboard.current.mKey.wasPressedThisFrame)
-    //     {
-    //         TurnOffAllLights();
-    //     }
-    //
-    //     if (Keyboard.current.nKey.wasPressedThisFrame)
-    //     {
-    //         TurnOnAllLights();
-    //     }
-    // }
+    private void Update()
+    {
+        if (Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            TurnOffAllLights();
+        }
+    
+        if (Keyboard.current.nKey.wasPressedThisFrame)
+        {
+            TurnOnAllLights();
+        }
+    }
     
     public void Interact()
     {
@@ -98,6 +99,7 @@ public class Breaker : MonoBehaviour, IInteractable
     {
         _isOn = false;
         _audioSource.PlayOneShot(shutoffSound);
+        _audioSource.PlayOneShot(fuseBreaking);
         BreakerShutoff?.Invoke(this, EventArgs.Empty);
         _allLights.ForEach(light => light.enabled = false);
     }
